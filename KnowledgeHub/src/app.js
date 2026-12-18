@@ -3,10 +3,12 @@ import cors from "cors";
 import morgan from "morgan";
 import cookieParser from "cookie-parser";
 
+import authRoutes from "./routes/auth.routes.js";
+
 const app = express();
 
 app.use(cors({
-  origin: "http://localhost:3000",
+  origin: process.env.CLIENT_ORIGIN || "http://localhost:3000",
   credentials: true
 }));
 
@@ -21,5 +23,7 @@ app.get("/api/health", (req, res) => {
     message: "KnowledgeHub API is running"
   });
 });
+
+app.use("/api/auth", authRoutes);
 
 export default app;
